@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2>Modem Status Dashboard</h2>
+        <p class="text-muted">Real-time monitoring of modem status across all locations</p>
+    </div>
+</div>
+
+<div class="row">
+    {% for city in cities %}
+    <div class="col-md-4">
+        <div class="card">
+            <div id="city-{{ city.name|lower|replace(' ', '-') }}" class="card-header bg-primary text-white">
+                <h5 class="mb-0">{{ city.name }}</h5>
+            </div>
+            <div class="card-body">
+                {% for town in city.towns %}
+                <div class="mb-3">
+                    <h5 class="card-title">{{ town.name }}</h5>
+                    <div class="modem-list" id="town-{{ town.id }}">
+                        <!-- Modems will be populated by JavaScript -->
+                        <div class="text-center">
+                            <div class="spinner-border spinner-border-sm" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            Loading modems...
+                        </div>
+                    </div>
+                </div>
+                {% if not loop.last %}<hr>{% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                Status Legend
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <span class="status-badge badge-online"></span> Online - Modem is functioning normally
+                    </div>
+                    <div class="col-md-4">
+                        <span class="status-badge badge-power-failure"></span> Power Failure - Area experiencing power outage
+                    </div>
+                    <div class="col-md-4">
+                        <span class="status-badge badge-fiber-break"></span> Fiber Break - Network connectivity issue
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
